@@ -1,0 +1,13 @@
+sku,product,current_stock,avg_daily_sales,lead_time_days,safety_stock,reorder_qty,supplier,supplier_notes,last_updated
+A101,Cotton T-Shirt,40,8,5,10,200,Pacific Apparel Co.,Standard 5-day transit,2026-12-06T12:00:00.000Z
+B205,Water Bottle,150,5,7,20,100,EcoVessel Supply,Reliable weekly fulfillment,2026-12-06T11:30:00.000Z
+C310,Phone Case,,10,4,15,,CaseCraft Ltd.,Cycle count pending,2026-12-06T13:00:00.000Z
+D412,Notebook,25,4,5,10,,PaperMill Goods,Minimum order 50 units,2026-12-01T12:00:00.000Z
+E520,Canvas Tote Bag,35,5,5,10,,GreenThread Textiles,No open delays,2026-12-06T10:00:00.000Z
+F611,Ceramic Mug,36,5,5,10,,KilnWorks Studio,Ships in padded cartons,2026-12-06T10:00:00.000Z
+G702,Wireless Mouse,50,10,7,-25,,TechPeripherals Inc.,Negative safety buffer configured during seasonal transition,2026-12-06T12:30:00.000Z
+H803,Desk Lamp,20,0,6,5,,Lumina Direct,Slow-moving seasonal SKU,2026-12-06T08:00:00.000Z
+I904,USB-C Cable,-5,12,3,15,,VoltConnect,Inventory discrepancy reported,2026-12-06T13:15:00.000Z
+J015,Stainless Tumbler,18,6,4,10,,,,2026-12-06T12:00:00.000Z
+K126,Yoga Mat,22,5,6,10,120,ZenFlex Imports,Experienced a 4-day customs delay on last shipment,2026-12-06T11:00:00.000Z
+L237,Bamboo Cutting Board,200,4,5,15,,HearthWood Co.,Consistent lead times,2026-12-06T09:00:00.000Z

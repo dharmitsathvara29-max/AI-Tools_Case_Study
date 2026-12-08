@@ -1,0 +1,7 @@
+{
+  "STALE_HOURS": 48,
+  "DEDUPE_HOURS": 24,
+  "target_stock_days": 30,
+  "cron_schedule": "0 * * * *",
+  "ai_provider_mode": "auto"
+}
