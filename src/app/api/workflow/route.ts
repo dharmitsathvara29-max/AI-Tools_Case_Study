@@ -19,7 +19,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const db = getDb();
     seedInventoryIfEmpty(db);
@@ -33,7 +33,8 @@ export async function GET() {
     const alerts = listAlerts(db);
     const runs = listWorkflowRuns(db, 10);
     const purchaseOrders = listPurchaseOrders(db);
-    const testReport = await getLatestTestReport();
+    const includeTests = request.nextUrl.searchParams.get("includeTests") === "1";
+    const testReport = includeTests ? await getLatestTestReport() : null;
 
     return NextResponse.json({
       kpis: {

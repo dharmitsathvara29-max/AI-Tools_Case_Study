@@ -74,6 +74,38 @@ interface AlertDto {
   created_at: string;
 }
 
+function NotificationPreview({
+  payload,
+  expanded,
+  onToggle,
+}: {
+  payload: Record<string, unknown>;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={onToggle}
+        className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:underline dark:text-sky-400 cursor-pointer"
+      >
+        {expanded ? (
+          <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+        <span>Notification Payload Preview (Slack / Email)</span>
+      </button>
+      {expanded ? (
+        <pre className="mt-2 max-h-48 overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-3 text-xs text-slate-100 dark:border-slate-800">
+          {JSON.stringify(payload, null, 2)}
+        </pre>
+      ) : null}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [dashboard, setDashboard] = React.useState<WorkflowStateDto | null>(null);
   const [alerts, setAlerts] = React.useState<AlertDto[]>([]);
@@ -420,33 +452,16 @@ export default function HomePage() {
                     validationError={alert.ai_validation_error}
                   />
 
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedNotify((p) => ({
-                          ...p,
-                          [alert.id]: !p[alert.id],
-                        }))
-                      }
-                      className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:underline dark:text-sky-400 cursor-pointer"
-                    >
-                      {expandedNotify[alert.id] ? (
-                        <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                      ) : (
-                        <ChevronDown
-                          className="h-3.5 w-3.5"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span>Notification Payload Preview (Slack / Email)</span>
-                    </button>
-                    {expandedNotify[alert.id] ? (
-                      <pre className="mt-2 max-h-48 overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-3 text-xs text-slate-100 dark:border-slate-800">
-                        {JSON.stringify(alert.notification_payload, null, 2)}
-                      </pre>
-                    ) : null}
-                  </div>
+                  <NotificationPreview
+                    payload={alert.notification_payload}
+                    expanded={Boolean(expandedNotify[alert.id])}
+                    onToggle={() =>
+                      setExpandedNotify((p) => ({
+                        ...p,
+                        [alert.id]: !p[alert.id],
+                      }))
+                    }
+                  />
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
@@ -561,33 +576,16 @@ export default function HomePage() {
                     validationError={alert.ai_validation_error}
                   />
 
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedNotify((p) => ({
-                          ...p,
-                          [alert.id]: !p[alert.id],
-                        }))
-                      }
-                      className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:underline dark:text-sky-400 cursor-pointer"
-                    >
-                      {expandedNotify[alert.id] ? (
-                        <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                      ) : (
-                        <ChevronDown
-                          className="h-3.5 w-3.5"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span>Notification Payload Preview (Slack / Email)</span>
-                    </button>
-                    {expandedNotify[alert.id] ? (
-                      <pre className="mt-2 max-h-48 overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-3 text-xs text-slate-100 dark:border-slate-800">
-                        {JSON.stringify(alert.notification_payload, null, 2)}
-                      </pre>
-                    ) : null}
-                  </div>
+                  <NotificationPreview
+                    payload={alert.notification_payload}
+                    expanded={Boolean(expandedNotify[alert.id])}
+                    onToggle={() =>
+                      setExpandedNotify((p) => ({
+                        ...p,
+                        [alert.id]: !p[alert.id],
+                      }))
+                    }
+                  />
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
                     <div className="flex-1">
                       <label

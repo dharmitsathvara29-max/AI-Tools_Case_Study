@@ -58,7 +58,9 @@ export default function WorkflowAndTestsPage() {
     let active = true;
     (async () => {
       try {
-        const res = await fetch("/api/workflow", { cache: "no-store" });
+        const res = await fetch("/api/workflow?includeTests=1", {
+          cache: "no-store",
+        });
         const json = await res.json();
         if (!active) return;
         if (!res.ok) throw new Error(json.error ?? "Failed to load workflow.");

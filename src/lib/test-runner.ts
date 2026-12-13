@@ -146,12 +146,12 @@ const TEST_METADATA: Record<
     passActual: "AI invoked only for 8 exception SKUs; 0 OK SKUs sent",
   },
   "enforces zero AI imports in /src/lib/rules": {
-    input: "Static scan of src/lib/rules/*.ts",
+    input: "Static scan of src/lib/rules.ts",
     expected: "0 imports referencing lib/ai",
     passActual: "0 AI imports found in rules layer",
   },
   "enforces zero Rules imports in /src/lib/ai": {
-    input: "Static scan of src/lib/ai/*.ts",
+    input: "Static scan of src/lib/ai.ts",
     expected: "0 imports referencing lib/rules",
     passActual: "0 rules imports found in AI layer",
   },
